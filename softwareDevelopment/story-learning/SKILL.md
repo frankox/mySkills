@@ -29,7 +29,7 @@ Sequence coherent behavior changes so each increment introduces an understandabl
 
 Preserve the development plan's small, quickly reviewable steps. Explain how each advances the card, including responsibilities, contracts, and integration points that help the driver understand the step. Keep learning sub-actions within the current step and leave meaningful design reasoning and code to the driver.
 
-Retain the normal plan's scope, repository context, numbered status headings, verification evidence, reviews, and resume state. Incorporate relevant learning details into the concise descriptions under those headings. Use the fields below as prompts.
+Retain the normal plan's scope, repository context, numbered status headings, detailed explanations, verification evidence, reviews, and resume state. Include the inspected code context, responsibilities, contracts, rationale, and verification needed for each step while preserving the driver's ownership of code and design reasoning. Incorporate the learning details below into the step descriptions.
 
 | Field | Purpose |
 | --- | --- |
@@ -40,7 +40,7 @@ Retain the normal plan's scope, repository context, numbered status headings, ve
 | Guidance | Concepts, constraints, alternatives, and likely pitfalls to reason through together, leaving implementation choices to the driver. |
 | Verification | How to observe the intended behavior and establish the card's completion criteria. |
 
-These fields support the work; they are not a script to read verbatim before every action. Keep explanations in the conversation and the plan concise. Do not put lessons, teaching notes, or learning progress into the source backlog card.
+Use these fields to support the current work. Give each plan step enough explanation to resume learning and implementation without the earlier conversation. Adapt conversational guidance to the driver's questions and experience. Keep lessons, teaching notes, and learning progress in the working plan.
 
 Keep three levels distinct: the plan describes reviewable outcomes; navigation breaks the current outcome into a smaller technical or architectural decision; the driver chooses and writes the implementation. Neither the plan nor navigation should become a sequence of prescribed code edits. The next action must be more concrete than repeating the plan, but still leave meaningful reasoning to the user: discuss responsibilities, required information, inputs and outputs, invariants, interactions, and observable behavior rather than dictate declarations, signatures, or statements.
 

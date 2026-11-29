@@ -1,11 +1,13 @@
 ---
 name: story-development-plan
-description: Interactively plan implementation of a specific story before coding. Retrieve story and repository context, question unresolved decisions, and produce a resumable development plan with reviewable increments, completion criteria, and explicit execution approvals. Use for planning, not implementation.
+description: Interactively plan implementation of a specific story before coding. Ground a detailed, resumable execution guide in the repository, resolve design decisions, and define small reviewable steps with implementation instructions, verification, and explicit execution approvals. Use for planning, not implementation.
 ---
 
 # Story Development Plan
 
 Turn one story into a development plan the user can understand, review, change, and resume in another chat. Use a critical interview with a continuously updated plan as its document. Do not implement the story while planning.
+
+Prepare the plan for execution by another model with less reasoning capacity and no access to the planning conversation. Resolve the consequential design work during planning and preserve its results in the plan. Give every step enough implementation detail to guide execution from the inspected repository. Keep the implementation scope of each step small while explaining it thoroughly. The user prefers detailed plans and accepts their length.
 
 When the user requests teacher mode or learning-focused pairing, use the available `story-learning` skill to add functional and learning objectives and user-driven increments to this plan. Describe outcomes, responsibilities, constraints, and open design decisions rather than a script of code edits for the user to copy. During implementation, navigation should unpack each increment into smaller technical decisions while leaving implementation to the driver. Carry that mode and its driver boundary into implementation; do not restart an existing card or assume the user's real experience is junior.
 
@@ -62,13 +64,15 @@ Read [the development plan format](references/development-plan.md) before produc
 
 For example, a graphics card can call for separate reviews of the art direction in the design document, arena rendering, the base player sprite, movement animation, damage feedback, and the linked charge and dash behavior. These are distinct review outcomes even if several touch the same player scene.
 
-Use one numbered heading per step with a short name and the status `todo`, `doing`, or `done`. Keep the steps in a single list of headings without a progress table. Under each heading, use a short description of the intended outcome and the implementation decisions needed for review. Name the actual component, integration point, or contract where it clarifies the change. Include a material dependency when the order needs explanation and a concrete check with its expected result. Leave routine coding choices to implementation. In teacher mode, describe responsibilities and integration while leaving code and design work to the driver.
+Use one numbered heading per step with a short name and the status `todo`, `doing`, or `done`, followed by a detailed description organized using the development plan format. Keep the steps in a single sequence without a progress table. For every step, explain the outcome, inspected code locations and current behavior, agreed design and rationale, ordered implementation actions and integration, and verification with expected results. Carry this depth through later steps as well as the first one. Resolve consequential unknowns before handing the affected step to execution. Record the remaining routine choices and any bounded investigation explicitly. In teacher mode, explain responsibilities, contracts, and reasoning at the same depth while preserving the driver's code and design work.
 
 Use the card's acceptance criteria, task checklist, or expected output to check coverage across the steps. Choose a proportionate check for each step, such as a focused scenario, an existing test, or a read-back of a documentation edit. Use explicit user acceptance when objective verification is impractical.
 
 Make the approval boundary explicit: technical completion alone does not authorize the next step. By default, each completed increment requires the user's approval before proceeding.
 
 ## Agree on execution and hand off
+
+Before presenting the plan as ready, read it as an executor starting a fresh chat with access to the checkout. Check that the instructions identify what to change, where, in what order, why the design was chosen, how the change connects to existing behavior, and how success will be established. Resolve gaps from available evidence or the critical interview. Preserve the repository baseline and essential findings so execution can recheck the affected code without repeating the entire design investigation. Detail supports execution quality, while actual implementation and verification still establish completion.
 
 Present the complete current plan and resolve implementation-blocking questions. Ask the user to approve the plan and authorize the first identified step. They may approve the plan without authorizing execution; keep those decisions distinct. A clearly worded combined approval may cover both.
 

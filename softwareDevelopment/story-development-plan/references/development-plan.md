@@ -2,15 +2,27 @@
 
 The plan is both the agreed implementation sequence and the current handoff state. Make it self-contained enough to review and resume in another chat. Use the user's or project's required language for the prose and the three status tokens below for step headings.
 
+Write for an executor with access to the checkout and this plan, including a model with less reasoning capacity than the planner. Capture the investigation results, agreed decisions, and implementation sequence explicitly. Explain every step thoroughly while keeping its code changes small enough for quick review. Let the required implementation detail determine description length.
+
 ## Required content
 
 - **Brief description:** the problem and intended result for this story.
 - **Story and scope:** source reference when available, a compact snapshot of the relevant AC or completion targets with stable labels, constraints, and exclusions. Include enough context to resume even if the source cannot immediately be fetched.
 - **Repository context:** repository or checkout identity, branch and commit when available, relevant paths, documentation or skill references, and the actual state of existing or uncommitted work.
-- **Steps:** one heading per step with its stable number, short name, and status. Follow it with concise prose covering one small outcome, the implementation decisions needed to review it, and a focused verification with an expected result. Record actual evidence and review disposition there when available. Mention a prerequisite or link to a completion target only when it clarifies the step.
+- **Steps:** one heading per step with its stable number, short name, and status. Under it, describe the outcome and dependencies, relevant current code, agreed implementation decisions, ordered actions and integration, and verification with expected results. Use the step guidance below for the required depth. Record actual evidence and review disposition there when available.
 - **Current state:** active or next step, plan revision, unresolved questions or blockers, accepted decisions, exact next action, and execution authority.
 
-Use the format below without a progress table or a second list of step titles. Keep steps in dependency order. When revising an older plan, fold any separate progress list into the step headings and retain the existing decisions, evidence, and approvals. Keep the surrounding sections compact and omit fields with no information useful for review or resumption.
+Use the format below without a progress table or a second list of step titles. Keep steps in dependency order. When revising an older plan, fold any separate progress list into the step headings and retain the existing decisions, evidence, and approvals. Keep shared context in one place and reference it from steps when useful. Include all details needed to execute and verify each step.
+
+## Detail within every step
+
+- Explain the result and the completion targets it covers. State what earlier steps supply and the boundary of this step's changes.
+- Identify inspected files and symbols, their current responsibilities, and the entry points or callers affected. Explain what existing logic to reuse and how it works. Mark new paths and symbols as proposed. Resolve material API or repository questions from evidence and record source references where the executor will need them.
+- State the agreed design and its rationale. Describe relevant interfaces, inputs and outputs, data or control flow, state ownership and lifecycle, and invariants. Specify relevant failure handling, compatibility, retries, concurrency, or cleanup when the change involves them. Include concrete values, units, or examples where they affect correctness. Apply these prompts to the actual step instead of filling irrelevant fields.
+- Give ordered implementation actions at the level of components, functions, scenes, contracts, or data changes. Explain how each action connects to the next and how the result reaches its normal entry point. Spell out consequential algorithm or transformation details. A focused pseudocode fragment or example may clarify a difficult rule. Routine syntax can remain with the executor. In teacher mode, preserve the driver's implementation and reasoning boundary.
+- Specify the checks, relevant commands and working directory, setup or inputs, expected observations, and completion criteria. Cover affected edge cases and preserved behavior. Identify existing checks to reuse and any specific regression needing a new test. Record display, service, fixture, or other verification prerequisites and any checks that remain unavailable. Add actual evidence and review disposition as execution progresses.
+
+Resolve consequential choices during planning. For a remaining bounded investigation, state the exact question, where to inspect it, and how the answer determines the implementation. If it could change the agreed design or scope, record it as an unresolved decision and resolve it before affected execution. Avoid handing off broad instructions such as “implement the logic” or “handle edge cases” without describing the intended behavior.
 
 ```markdown
 # Development plan: [Story title]
@@ -33,11 +45,24 @@ Use the format below without a progress table or a second list of step titles. K
 
 ### 1. [Short step name] — todo
 
-[Describe the outcome and the concrete implementation choices, naming the affected component, contract, or documentation section when helpful.]
+#### Outcome and prerequisites
 
-[State how to verify this change and what should happen. Add the actual check result and review disposition when available.]
+[Explain the small outcome, covered requirements, dependencies, and change boundary.]
 
-[Repeat the heading and concise description for each additional step.]
+#### Current code and implementation decisions
+
+[Identify inspected code locations and current behavior. Describe the chosen approach, rationale, contracts, flow, and applicable lifecycle or failure rules. Distinguish existing and proposed units.]
+
+#### Implementation sequence
+
+1. [Concrete action, location, and its connection to existing code.]
+2. [Next action and integration needed to deliver the outcome.]
+
+#### Verification and review
+
+[Specify setup, commands or manual actions, expected results, affected edge cases, and completion criteria. Record actual evidence and review disposition when available.]
+
+[Repeat the numbered heading and detailed description for every additional step. Use as many implementation actions as the step needs.]
 
 ## Resume state
 - Revision: [Plan revision.]
@@ -54,7 +79,7 @@ Use the format below without a progress table or a second list of step titles. K
 
 Do not leave template placeholders in a delivered plan. Use “unknown,” “not run,” or “not applicable” where accurate, and ask when an unknown blocks the next action. Add fields only when they help implementation or resumption.
 
-Before presenting the plan, check that each step can be reviewed quickly at its place in the sequence and that the full sequence covers the card. A description should let the reviewer anticipate what will change and how to check it. Expand it only where a consequential choice or integration would otherwise be unclear.
+Before presenting the plan, check that each step's changes can be reviewed quickly at its place in the sequence and that the full sequence covers the card. Then read every step as an executor who has no planning-chat history. Check that its implementation locations, decisions, action order, integration, and expected verification results are explicit enough to execute without redesigning the feature. Enrich later steps to the same standard and reconcile shared contracts across them. Preserve concrete detail when updating or handing off the plan.
 
 ## State and approval
 
