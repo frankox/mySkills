@@ -1,6 +1,6 @@
 # Resumable development plan
 
-The plan is both the agreed implementation sequence and the current handoff state. Make it self-contained enough to review and resume in another chat. Use the user's or project's required language for the prose and the three status tokens below for step headings.
+The `Development plan` section on the source card contains the full agreed implementation sequence and current handoff state. Make it self-contained enough to review and resume in another chat. Use the user's or project's required language for the prose, numbered checkbox titles for steps, and collapsible details in Notion.
 
 Write for an executor with access to the checkout and this plan, including a model with less reasoning capacity than the planner. Capture the investigation results, agreed decisions, and implementation sequence explicitly. Explain every step thoroughly while keeping its code changes small enough for quick review. Let the required implementation detail determine description length.
 
@@ -9,10 +9,10 @@ Write for an executor with access to the checkout and this plan, including a mod
 - **Brief description:** the problem and intended result for this story.
 - **Story and scope:** source reference when available, a compact snapshot of the relevant AC or completion targets with stable labels, constraints, and exclusions. Include enough context to resume even if the source cannot immediately be fetched.
 - **Repository context:** repository or checkout identity, branch and commit when available, relevant paths, documentation or skill references, and the actual state of existing or uncommitted work.
-- **Steps:** one heading per step with its stable number, short name, and status. Under it, describe the outcome and dependencies, relevant current code, agreed implementation decisions, ordered actions and integration, and verification with expected results. Use the step guidance below for the required depth. Record actual evidence and review disposition there when available.
+- **Steps:** one numbered title with a completion checkbox per step. Put the full description inside a collapsible details block beneath that title. Describe the outcome and dependencies, relevant current code, agreed implementation decisions, ordered actions and integration, and verification with expected results. Use the step guidance below for the required depth. Record actual evidence and review disposition there when available.
 - **Current state:** active or next step, plan revision, unresolved questions or blockers, accepted decisions, exact next action, and execution authority.
 
-Use the format below without a progress table or a second list of step titles. Keep steps in dependency order. When revising an older plan, fold any separate progress list into the step headings and retain the existing decisions, evidence, and approvals. Keep shared context in one place and reference it from steps when useful. Include all details needed to execute and verify each step.
+Use the format below without a progress table or a second list of step titles. Keep steps in dependency order. When revising an older plan, fold any separate progress list into the step checkboxes and retain the existing decisions, evidence, and approvals. Keep shared context in one place and reference it from steps when useful. Include all details needed to execute and verify each step.
 
 ## Detail within every step
 
@@ -25,7 +25,9 @@ Use the format below without a progress table or a second list of step titles. K
 Resolve consequential choices during planning. For a remaining bounded investigation, state the exact question, where to inspect it, and how the answer determines the implementation. If it could change the agreed design or scope, record it as an unresolved decision and resolve it before affected execution. Avoid handing off broad instructions such as “implement the logic” or “handle edge cases” without describing the intended behavior.
 
 ```markdown
-# Development plan: [Story title]
+# Development plan
+
+[Story title and source card reference.]
 
 ## Description
 [Brief problem and intended result.]
@@ -43,26 +45,31 @@ Resolve consequential choices during planning. For a remaining bounded investiga
 
 ## Steps
 
-### 1. [Short step name] — todo
+- [ ] **1. [Short step name]**
 
-#### Outcome and prerequisites
+  <details>
+  <summary>Implementation details</summary>
 
-[Explain the small outcome, covered requirements, dependencies, and change boundary.]
+  **Outcome and prerequisites**
 
-#### Current code and implementation decisions
+  [Explain the small outcome, covered requirements, dependencies, and change boundary.]
 
-[Identify inspected code locations and current behavior. Describe the chosen approach, rationale, contracts, flow, and applicable lifecycle or failure rules. Distinguish existing and proposed units.]
+  **Current code and implementation decisions**
 
-#### Implementation sequence
+  [Identify inspected code locations and current behavior. Describe the chosen approach, rationale, contracts, flow, and applicable lifecycle or failure rules. Distinguish existing and proposed units.]
 
-1. [Concrete action, location, and its connection to existing code.]
-2. [Next action and integration needed to deliver the outcome.]
+  **Implementation sequence**
 
-#### Verification and review
+  1. [Concrete action, location, and its connection to existing code.]
+  2. [Next action and integration needed to deliver the outcome.]
 
-[Specify setup, commands or manual actions, expected results, affected edge cases, and completion criteria. Record actual evidence and review disposition when available.]
+  **Verification and review**
 
-[Repeat the numbered heading and detailed description for every additional step. Use as many implementation actions as the step needs.]
+  [Specify setup, commands or manual actions, expected results, affected edge cases, and completion criteria. Record actual evidence and review disposition when available.]
+
+  </details>
+
+[Repeat the numbered checkbox title and collapsible detailed description for every additional step. Use as many implementation actions as the step needs.]
 
 ## Resume state
 - Revision: [Plan revision.]
@@ -73,30 +80,29 @@ Resolve consequential choices during planning. For a remaining bounded investiga
 - Grant remaining: [Authorized step IDs or none.]
 - Last approval / review: [What the user actually approved, or none.]
 - Next action: [The precise authorized action or approval question.]
-- Displayed plan: [Existing artifact reference and latest verified revision, when available; otherwise unavailable or not applicable.]
-- Pending plan synchronization: [Unsaved changes, failure or unavailable capability, and required mode-switch action; or none.]
+- Canonical plan: [Source card URL, section or block identity when available, and latest verified revision.]
+- Pending card updates: [Exact unsaved changes, failure or access limitation, and recovery needed; or none.]
 ```
 
 Do not leave template placeholders in a delivered plan. Use “unknown,” “not run,” or “not applicable” where accurate, and ask when an unknown blocks the next action. Add fields only when they help implementation or resumption.
 
 Before presenting the plan, check that each step's changes can be reviewed quickly at its place in the sequence and that the full sequence covers the card. Then read every step as an executor who has no planning-chat history. Check that its implementation locations, decisions, action order, integration, and expected verification results are explicit enough to execute without redesigning the feature. Enrich later steps to the same standard and reconcile shared contracts across them. Preserve concrete detail when updating or handing off the plan.
 
-## State and approval
+## Notion blocks and completion
 
-- `todo` means work has yet to start.
-- `doing` starts before the authorized edits and continues through pending checks or review.
-- `done` means the completion criteria are met and the user approved the step or an explicit grant waived that review.
+For each step, create a native `to_do` block whose rich-text title contains the stable step number and short name, styled in bold. Nest a native `toggle` block labeled with the project-language equivalent of “Implementation details” beneath it. Put the complete step description, ordered actions, verification, and evidence inside that toggle. This keeps the numbered checkbox title visible while the reader can collapse its details. The Markdown sketch above represents this hierarchy. Write native Notion blocks through supported connector capabilities and verify the saved block types and nesting. The [Notion block reference](https://developers.notion.com/reference/block) describes `to_do.checked`, child blocks, and toggles. Report a connector limitation if the required structure cannot be saved.
 
-Record pending review, requested changes, waived review, and concrete blockers in the description or resume state when relevant. A blocker keeps the step at `todo` or `doing` according to whether it has started. When an agreed revision replaces a step, record its old identifier and replacements in the resume state so recorded approvals remain traceable. Passing checks do not grant approval, and waived review does not satisfy unmet completion criteria.
+Use the step checkbox as its single completion indicator. Leave it unchecked until the completion criteria are met and the user approves the step or an explicit grant waives review. Keep the active or next step in the shared resume state. Record pending checks, review, requested changes, and concrete blockers in the step details when relevant. When migrating an older plan, translate verified completed steps into checked boxes and all remaining steps into unchecked boxes, retaining evidence and approvals. Remove the redundant per-step status labels and fields during that migration.
 
-## Keep the plan current
+If a completed step needs further work or its evidence becomes stale, uncheck it and explain the remaining verification in its details. Preserve user edits and resolve a checkbox that conflicts with the code, checks, or recorded approval. When an agreed revision replaces a step, record its old identifier and replacements in the resume state so approvals remain traceable. Passing checks do not grant approval, and waived review does not satisfy unmet completion criteria.
 
-These updates apply to the working plan in the conversation or an explicitly requested separate plan document, never to the source backlog card. Do not append plan snapshots or a development history to that card.
+## Save and maintain the canonical card section
 
-After a decision, meaningful implementation change, check result, or approval, update the affected descriptions, heading statuses, and resume state. Keep all current steps visible, including those already done. Preserve stable step identifiers and previous approvals when revising the sequence. When changing a completed step's obligations, invalidate affected completion or evidence and explain what must be reverified.
+1. Resolve and read the source development card using the tracker connector, including the existing `Development plan` section and its nested content. Discover the source from available context before asking for a missing destination. An explicit request to develop without a plan follows the no-plan branch of `story-development`.
+2. Once the plan is established, the first operational action is to save the entire plan under one heading named `Development plan` on that card, before implementation. This includes the detailed steps and the full resume state. Reuse an existing section, or create it when absent. If the current plan lives in chat or a side panel, reconcile and migrate its full current contents here. Preserve the source description, acceptance criteria, checklist, `Outcome`, and other surrounding content.
+3. Use the tracker's supported section or block updates. Retain card and section identities. Re-read the affected content before each edit, merge intervening user changes, and update only the affected plan content. Preserve the detailed instructions of all steps and the recorded approvals. Resolve conflicting edits before overwriting a decision. Keep a single current section instead of appending repeated plan snapshots. Adapt heading levels to the destination's supported structure while preserving step numbers, completion checkboxes, and collapsible details.
+4. Verify that the intended content was saved, using a response that establishes the content or a read-back. For long plans that require multiple writes, complete and verify all chunks. After an interrupted or uncertain write, inspect the saved content first and apply only missing changes. Restore missing or partial plan content before claiming the section is complete.
+5. After decisions, meaningful implementation changes, check results, and approvals, persist the affected descriptions, completion checkboxes, evidence, and resume state. Save material changes before affected implementation. Preserve stable step identifiers and previous approvals. When changing a completed step's obligations, invalidate affected completion or evidence and record what must be reverified.
+6. If access or a write fails, diagnose and retry recoverable failures through the tracker. Keep an exact record of pending content and the last verified saved state in the conversation, report the concrete access or tool limitation, and request only information or access needed for recovery. Continue otherwise authorized work that the failure does not block. Save pending changes when access returns. Native plan mode must never be requested as a recovery mechanism. Respect actual host write restrictions and report deferred writes honestly.
 
-When an existing side view or connected document displays the plan, persist those updates to the same artifact using the host's supported editing tool and verify the saved content or revision. Preserve its identity across planning and execution. Try to synchronize necessary revisions alongside development in the current mode; applicable scope and execution approvals still apply. A chat snapshot or separate checklist is not evidence that the side view changed. Record any failed or unavailable synchronization and pending changes in the resume state. At the end of the current authorized step, or an earlier stopping checkpoint, explicitly say that the displayed plan needs updating and ask the user to activate native plan mode. This fallback also applies under broader execution grants. Wait for host confirmation, publish the full revised plan using the supported plan-output mechanism, and retain the remaining execution authority when returning to implementation. Do not claim the displayed copy is current without verification.
-
-At every approval gate, pause, blocker, session end, or requested handoff, provide the complete current plan in a copyable form. A short progress message or a native list of step titles alone is not sufficient for resumption. Under an authorized multi-step batch, keep the working plan current after every step and present the full snapshot at the batch boundary rather than demanding intermediate approval.
-
-The plan records code state; it does not transport code. For resumption elsewhere, identify the checkout, commits, and uncommitted work that must be available. Do not claim that pasting the plan reconstructs missing changes or commit work merely to make the plan portable.
+At every approval gate, pause, blocker, session end, or requested handoff, save the current plan on the card and provide its link with a concise checkpoint. Include the active or next step, review needed, remaining execution authority, and any pending card writes. Provide a full copy when requested or needed to recover unsaved content. A fresh executor reads the canonical card section and checks it against the checkout. The plan records code state, while the checkout, commits, and uncommitted changes must also be available.
